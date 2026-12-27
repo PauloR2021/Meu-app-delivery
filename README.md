@@ -1,13 +1,19 @@
 # 🍔 AI Delivery — Delivery inteligente com Java e Angular
 
-![Java]\(https\://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)\
-![Spring Boot]\(https\://img.shields.io/badge/Spring_Boot-4.2.0-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)\
-![Spring AI]\(https\://img.shields.io/badge/Spring_AI-2.1.0-6DB33F?style=for-the-badge)\
-![Angular]\(https\://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)\
-![PostgreSQL]\(https\://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)\
-![Ollama]\(https\://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white)\
-![Gradle]\(https\://img.shields.io/badge/Gradle-02303A?style=for-the-badge&logo=gradle&logoColor=white)\
-![Status]\(https\://img.shields.io/badge/Status-Em_desenvolvimento-orange?style=for-the-badge)
+
+<p align="center">
+  <img src="https://img.shields.io/static/v1?label=Java&message=21&color=ED8B00&style=for-the-badge&logo=openjdk&logoColor=white" alt="Java"/>
+  <img src="https://img.shields.io/static/v1?label=Spring%20Boot&message=4.2.0&color=6DB33F&style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot"/>
+  <img src="https://img.shields.io/static/v1?label=Spring%20AI&message=2.1.0&color=6DB33F&style=for-the-badge&logo=spring&logoColor=white" alt="Spring AI"/>
+  <img src="https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white" alt="Angular"/>
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL"/>
+  <img src="https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white" alt="Ollama"/>
+  <img src="https://img.shields.io/badge/Gradle-02303A?style=for-the-badge&logo=gradle&logoColor=white" alt="Gradle"/>
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/>
+  <img src="https://img.shields.io/badge/Hibernate-59666C?style=for-the-badge&logo=hibernate&logoColor=white" alt="Hibernate"/>
+  <img src="https://img.shields.io/badge/Flyway-CC0200?style=for-the-badge&logo=flyway&logoColor=white" alt="Flyway"/>
+</p>
+
 
 ## 📖 Sobre o projeto
 
