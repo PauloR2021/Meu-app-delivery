@@ -1,8 +1,15 @@
 # Angular
-node_modules/
-dist/
-.angular/
-coverage/
+# Angular
+frontEnd-delivery/node_modules/
+frontEnd-delivery/.angular/
+frontEnd-delivery/dist/
+frontEnd-delivery/coverage/
+frontEnd-delivery/.vscode/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
 
 .gradle
 build/

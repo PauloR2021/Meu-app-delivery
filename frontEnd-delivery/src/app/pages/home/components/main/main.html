@@ -1,0 +1,166 @@
+
+<!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+  <main class="container main-content">
+
+    <!-- Banner Hero -->
+    <section class="hero-banner">
+      <div class="hero-info">
+        <span class="hero-pill">🔥 Feito na chapa na hora · Ingredientes frescos</span>
+        <h1>Bateu a fome? Seu lanche favorito chega quentinho.</h1>
+        <p>
+          Escolha seus hambúrgueres artesanais, combos e acompanhamentos. Peça para entrega rápida ou retire direto no balcão sem filas.
+        </p>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <span class="stat-label">Avaliação</span>
+          <strong class="stat-value stat-rating">★ 4.9</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Pedido mín.</span>
+          <strong class="stat-value">R$ 15,00</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Barra de Categorias + Campo de Busca ==================== -->
+    <section class="filter-bar" aria-label="Filtros do cardápio">
+      <nav class="category-tabs" aria-label="Categorias">
+        <button type="button" class="category-btn active">Todos</button>
+        <button type="button" class="category-btn">Burgers</button>
+        <button type="button" class="category-btn">Combos</button>
+        <button type="button" class="category-btn">Porções</button>
+        <button type="button" class="category-btn">Bebidas</button>
+      </nav>
+
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+        <input type="text" placeholder="Buscar lanche ou ingrediente..." aria-label="Buscar lanche ou ingrediente" />
+      </div>
+    </section>
+
+    <!-- Cabeçalho da Grade -->
+    <div class="section-heading">
+      <h2>Escolha seus lanches</h2>
+      <p>Clique em <strong>+ Adicionar</strong> para montar sua sacola</p>
+    </div>
+
+    <!-- Mensagens de estado (carregando / erro / vazio) -->
+    <div id="menu-status" class="menu-status" role="status" aria-live="polite" hidden></div>
+
+    <!-- ==================== GRADE DE CARDS (preenchida pela API) ==================== -->
+    <section class="menu-grid" aria-label="Lista de lanches">
+
+      @for (lanche of lanches(); track lanche.id) {
+        <article class="snack-card">
+          <div class="snack-media">
+            <img
+              class="snack-img"
+              [src] = "lanche.imagemUrl || 'http://localhost:8080/image/sem-foto.jpg'"
+              [alt] = "lanche.nome"
+              loading="lazy"
+            >
+
+            @if(lanche.disponivel){
+              <span class="badge-tag">Disponivel</span>
+            }@else {
+              <span class="badge-tag">Indisponível</span>
+            }
+          </div>
+
+          <div class="snack-body">
+            <div class="snack-info">
+              <h3>{{ lanche.nome }}</h3>
+              <p>{{ lanche.descricao }}</p>
+            </div>
+
+            <div class="snack-footer">
+              <div class="price-group">
+                <span class="price-label">Preço</span>
+
+                <strong class="price-value">
+                  {{ lanche.preco | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                </strong>
+              </div>
+
+              <!-- ==================== BOTÃO DE ADICIONAR E REMOVER LANCHES ==================== -->
+               @if(quantidadeLanche(lanche.id) === 0){
+                <button
+                  type="button"
+                  class="btn-add"
+                  [disabled]="!lanche.disponivel"
+                  (click)="adicionarLanche(lanche)"
+                >
+                 + Adicionar ao Carrinho
+
+                </button>
+               } @else {
+                <div class="qty-control">
+                  <button
+                    type="button"
+                    class="qty-btn qty-minus"
+                    aria-label="Diminuir quantidade"
+                    (click)="diminuirLanche(lanche.id)"
+                  >
+                    -
+                  </button>
+
+                  <span class="qty-number">
+                    {{ quantidadeLanche(lanche.id)}}
+                  </span>
+
+                  <button
+                    type="button"
+                    class="qty-btn qty-plus"
+                    aria-label="Aumentar quantidade"
+                    [disabled]="!lanche.disponivel"
+                    (click)="adicionarLanche(lanche)"
+                  >
+                    +
+
+                  </button>
+                </div>
+               }
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <p>Nenhum Lanche</p>
+      }
+
+
+    </section>
+
+    <div>
+
+    </div>
+
+  </main>
+
+  <!-- ==================== BARRA FLUTUANTE DA SACOLA ==================== -->
+  @if(sacolaService.totalItens() > 0){
+    <div class="floating-cart" id="floating-cart">
+      <button type="button" class="floating-cart-btn">
+        <div class="floating-cart-left">
+          <span class="floating-cart-count" id="floating-count">
+            {{ sacolaService.totalItens()}}
+          </span>
+
+          <span class="floating-cart-text">
+            Ver sacola e finalizar pedido
+          </span>
+        </div>
+
+        <div class="floating-cart-right">
+          <strong class="floating-cart-total" id="floating-total">
+            {{ sacolaService.formatarMoeda(sacolaService.valorTotal())}}
+          </strong>
+
+          <span aria-hidden="true"></span>
+        </div>
+      </button>
+    </div>
+  }

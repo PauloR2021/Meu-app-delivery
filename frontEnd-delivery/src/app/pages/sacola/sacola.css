@@ -1,0 +1,947 @@
+:host {
+  /* Paleta oficial da interface MeuLanche */
+  --cor-fundo-pagina: #FFF8F0;
+  --cor-superficie: #FFFFFF;
+  --cor-fundo-secundario: #FAF1E6;
+  --cor-borda: #EAE0D5;
+  --cor-foco-halo: #FDE2DA;
+
+  --cor-texto-principal: #1F1A17;
+  --cor-texto-secundario: #5C524B;
+  --cor-texto-auxiliar: #8F847C;
+  --cor-texto-claro: #FFFFFF;
+
+  --cor-primaria: #E84A27;
+  --cor-primaria-hover: #C93B1C;
+  --cor-primaria-suave: #FFF0EB;
+
+  --cor-destaque: #F5A623;
+  --cor-destaque-suave: #FEF5E6;
+
+  --cor-sucesso: #1E8E5A;
+  --cor-sucesso-hover: #177248;
+  --cor-sucesso-suave: #E7F6EE;
+  --cor-sucesso-borda: #C6EBD7;
+
+  --cor-erro: #DC2626;
+  --cor-erro-suave: #FEF2F2;
+  --cor-erro-borda: #FECACA;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--cor-fundo-pagina);
+  color: var(--cor-texto-principal);
+}
+
+app-header,
+app-footer {
+  display: block;
+  width: 100%;
+}
+
+.sacola-page {
+  flex: 1;
+  width: 100%;
+  padding: 24px 16px 48px;
+  box-sizing: border-box;
+}
+
+.sacola-container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ==================== BARRA DE ETAPAS ==================== */
+.checkout-stepper {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 1px 3px rgba(31, 26, 23, 0.04);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  background-color: var(--cor-fundo-secundario);
+  color: var(--cor-texto-auxiliar);
+  border: 1px solid var(--cor-borda);
+  transition: all 0.2s ease;
+}
+
+.step-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cor-texto-auxiliar);
+  transition: color 0.2s ease;
+}
+
+/* Etapa atual (laranja) */
+.step.active .step-badge {
+  background-color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+  color: var(--cor-texto-claro);
+}
+
+.step.active .step-label {
+  color: var(--cor-texto-principal);
+  font-weight: 800;
+}
+
+/* Etapa concluída (verde) */
+.step.completed .step-badge {
+  background-color: var(--cor-sucesso);
+  border-color: var(--cor-sucesso);
+  color: var(--cor-texto-claro);
+}
+
+.step.completed .step-label {
+  color: var(--cor-sucesso);
+  font-weight: 700;
+}
+
+.step-line {
+  flex: 1;
+  max-width: 140px;
+  height: 2px;
+  background-color: var(--cor-borda);
+  transition: background-color 0.2s ease;
+}
+
+.step-line.completed {
+  background-color: var(--cor-sucesso);
+}
+
+/* ==================== TOPO (VOLTAR + TÍTULO) ==================== */
+.sacola-topo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.link-voltar {
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+
+.link-voltar:hover {
+  color: var(--cor-primaria);
+}
+
+.sacola-topo h1 {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--cor-texto-principal);
+  margin: 0;
+}
+
+/* ==================== GRID 2 COLUNAS (FOTO 2) ==================== */
+.sacola-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.coluna-esquerda {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Base comum dos cards brancos da esquerda */
+.entrega-card,
+.sacola-lista-card,
+.endereco-card,
+.pagamento-card {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 2px 8px rgba(31, 26, 23, 0.04);
+}
+
+/* ==================== ETAPA 1: MODALIDADE DE ENTREGA ==================== */
+.entrega-header h2 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.entrega-header p {
+  font-size: 12px;
+  color: var(--cor-texto-secundario);
+  margin: 4px 0 0;
+}
+
+.opcoes-entrega {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.opcao-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 2px solid var(--cor-borda);
+  background-color: var(--cor-superficie);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.16s ease, background-color 0.16s ease, opacity 0.16s ease;
+}
+
+.opcao-btn:hover:not(:disabled) {
+  border-color: var(--cor-destaque);
+}
+
+.opcao-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.opcao-icone {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--cor-fundo-secundario);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+/* Delivery selecionado */
+.opcao-btn.ativa-delivery {
+  border-color: var(--cor-primaria);
+  background-color: var(--cor-primaria-suave);
+}
+
+.opcao-btn.ativa-delivery .opcao-icone {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-claro);
+}
+
+/* Retirada selecionada */
+.opcao-btn.ativa-retirada {
+  border-color: var(--cor-sucesso);
+  background-color: var(--cor-sucesso-suave);
+}
+
+.opcao-btn.ativa-retirada .opcao-icone {
+  background-color: var(--cor-sucesso);
+  color: var(--cor-texto-claro);
+}
+
+.opcao-info {
+  min-width: 0;
+}
+
+.opcao-titulo-linha {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.opcao-titulo-linha strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+}
+
+.tag-tempo {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--cor-destaque-suave);
+  color: #B8740B;
+}
+
+.tag-gratis {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--cor-sucesso-suave);
+  color: var(--cor-sucesso);
+}
+
+.opcao-info p {
+  font-size: 12px;
+  color: var(--cor-texto-secundario);
+  margin: 4px 0 0;
+  line-height: 1.4;
+}
+
+.aviso-atualizacao {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background-color: var(--cor-destaque-suave);
+  color: #B8740B;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.aviso-retirada {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background-color: var(--cor-sucesso-suave);
+  border: 1px solid var(--cor-sucesso-borda);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.aviso-retirada strong {
+  display: block;
+  color: var(--cor-sucesso);
+  font-weight: 700;
+}
+
+.aviso-retirada p {
+  margin: 2px 0 0;
+  color: var(--cor-texto-secundario);
+}
+
+/* ==================== ETAPA 1: LISTA DE ITENS ==================== */
+.lista-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.lista-header h2 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.link-adicionar-mais {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  text-decoration: none;
+}
+
+.link-adicionar-mais:hover {
+  text-decoration: underline;
+}
+
+.item-sacola {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.item-sacola:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.imagem-lanche {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 12px;
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda);
+  display: block;
+}
+
+.informacoes-lanche {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.informacoes-lanche h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+  margin: 0;
+}
+
+.preco-unitario {
+  font-size: 13px;
+  color: var(--cor-texto-secundario);
+  margin: 0;
+}
+
+.quantidade {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background-color: var(--cor-primaria-suave);
+  border: 1px solid rgba(232, 74, 39, 0.28);
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: none;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+}
+
+.qty-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.qty-minus {
+  background-color: var(--cor-superficie);
+  color: var(--cor-primaria);
+}
+
+.qty-minus:hover:not(:disabled) {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-claro);
+}
+
+.qty-plus {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-claro);
+}
+
+.qty-plus:hover:not(:disabled) {
+  background-color: var(--cor-primaria-hover);
+}
+
+.qty-number {
+  min-width: 20px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--cor-texto-principal);
+}
+
+.subtotal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 4px;
+}
+
+.subtotal span {
+  color: var(--cor-texto-auxiliar);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.subtotal strong {
+  color: var(--cor-texto-principal);
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+/* ==================== ETAPA 2: ENDEREÇO ==================== */
+.endereco-card,
+.pagamento-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.endereco-card h2,
+.pagamento-card h2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.endereco-card > p,
+.pagamento-card > p {
+  font-size: 13px;
+  color: var(--cor-texto-secundario);
+  margin: -8px 0 0;
+}
+
+.campo-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo-formulario label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+}
+
+.campo-formulario textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto-principal);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.campo-formulario textarea::placeholder {
+  color: var(--cor-texto-auxiliar);
+}
+
+.campo-formulario textarea:focus {
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px var(--cor-foco-halo);
+}
+
+.btn-etapa-anterior {
+  align-self: flex-start;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-fundo-secundario);
+  color: var(--cor-texto-secundario);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.btn-etapa-anterior:hover:not(:disabled) {
+  background-color: var(--cor-borda);
+  color: var(--cor-texto-principal);
+}
+
+.btn-etapa-anterior:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==================== ETAPA 3: REVISÃO DO PEDIDO ==================== */
+.revisao-modalidade,
+.endereco-confirmado {
+  background-color: var(--cor-fundo-pagina);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.revisao-modalidade strong,
+.endereco-confirmado strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cor-texto-auxiliar);
+}
+
+.revisao-modalidade p,
+.endereco-confirmado p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  white-space: pre-line;
+}
+
+.revisao-itens {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.revisao-itens h3 {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+  margin: 4px 0 6px;
+}
+
+.revisao-item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.revisao-item:last-child {
+  border-bottom: none;
+}
+
+.revisao-item img {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda);
+  display: block;
+}
+
+.revisao-info {
+  min-width: 0;
+}
+
+.revisao-info strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+}
+
+.revisao-info p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--cor-texto-secundario);
+}
+
+.revisao-item > strong {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--cor-texto-principal);
+}
+
+/* ==================== COLUNA DIREITA: RESUMO DO PEDIDO ==================== */
+.resumo-sacola {
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 24px;
+}
+
+.resumo-sacola h2 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.resumo-linhas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.resumo-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--cor-texto-secundario);
+}
+
+.resumo-linha strong {
+  color: var(--cor-texto-principal);
+  font-weight: 700;
+}
+
+.texto-gratis {
+  color: var(--cor-sucesso) !important;
+  font-weight: 800 !important;
+}
+
+.resumo-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 14px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.resumo-total span {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+}
+
+.resumo-total strong {
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: var(--cor-primaria);
+}
+
+.mensagem-erro {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: var(--cor-erro-suave);
+  border: 1px solid var(--cor-erro-borda);
+  color: var(--cor-erro);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.btn-finalizar {
+  width: 100%;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-claro);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.16s ease, opacity 0.16s ease;
+}
+
+.btn-finalizar:hover:not(:disabled) {
+  background-color: var(--cor-primaria-hover);
+}
+
+.btn-finalizar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.resumo-aviso {
+  font-size: 11px;
+  color: var(--cor-texto-auxiliar);
+  text-align: center;
+  margin: 0;
+}
+
+/* ==================== TELA DE PEDIDO REALIZADO COM SUCESSO ==================== */
+.pedido-sucesso {
+  max-width: 640px;
+  width: 100%;
+  margin: 8px auto 0;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 24px;
+  padding: 36px 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 8px 24px rgba(31, 26, 23, 0.06);
+  box-sizing: border-box;
+}
+
+.sucesso-icone {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background-color: var(--cor-sucesso-suave);
+  border: 4px solid var(--cor-sucesso-borda);
+  color: var(--cor-sucesso);
+  font-size: 2rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pedido-sucesso h2 {
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: var(--cor-texto-principal);
+  margin: 4px 0 0;
+}
+
+.pedido-sucesso > p {
+  font-size: 14px;
+  color: var(--cor-texto-secundario);
+  margin: 0;
+}
+
+.pedido-numero {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-texto-secundario);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pedido-status {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background-color: var(--cor-sucesso-suave);
+  border: 1px solid var(--cor-sucesso-borda);
+  color: var(--cor-sucesso);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pedido-detalhes {
+  width: 100%;
+  margin-top: 6px;
+  padding: 20px;
+  border-radius: 16px;
+  background-color: var(--cor-fundo-pagina);
+  border: 1px solid var(--cor-borda);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.pedido-detalhes .endereco-confirmado {
+  background-color: var(--cor-superficie);
+}
+
+.pedido-sucesso .resumo-total strong {
+  color: var(--cor-sucesso);
+}
+
+/* ==================== SACOLA VAZIA ==================== */
+.sacola-vazia {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 20px;
+  padding: 48px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.sacola-vazia-icone {
+  font-size: 2.5rem;
+}
+
+.sacola-vazia h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.sacola-vazia p {
+  font-size: 14px;
+  color: var(--cor-texto-secundario);
+  margin: 0 0 8px;
+}
+
+.btn-voltar-cardapio {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 13px 26px;
+  border-radius: 12px;
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-claro);
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color 0.16s ease;
+}
+
+.btn-voltar-cardapio:hover {
+  background-color: var(--cor-primaria-hover);
+}
+
+/* ==================== RESPONSIVIDADE ==================== */
+@media (max-width: 900px) {
+  .sacola-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resumo-sacola {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .step-label {
+    display: none;
+  }
+
+  .opcoes-entrega {
+    grid-template-columns: 1fr;
+  }
+
+  .item-sacola {
+    grid-template-columns: 80px 1fr;
+    gap: 12px;
+  }
+
+  .imagem-lanche {
+    width: 80px;
+    height: 80px;
+  }
+
+  .subtotal {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 6px;
+    border-top: 1px dashed var(--cor-borda);
+  }
+
+  .pedido-sucesso {
+    padding: 28px 18px;
+  }
+}

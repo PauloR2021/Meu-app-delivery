@@ -1,0 +1,270 @@
+
+<!-- ==================================================
+     BOTÃO FLUTUANTE DO CHAT
+     Responsável por abrir e fechar o assistente virtual.
+=================================================== -->
+
+<button
+  type="button"
+  class="chat-toggle"
+  (click)="alternarChat()"
+  [attr.aria-expanded]="aberto()"
+  aria-label="Abrir ou fechar assistente virtual"
+>
+  @if (aberto()) {
+    <span>X</span>
+    Fechar chat
+  } @else {
+    <span>💬</span>
+    Conversar com a IA
+  }
+</button>
+
+
+<!-- ==================================================
+     JANELA PRINCIPAL DO CHAT
+     Exibida somente quando o Signal aberto() for true.
+=================================================== -->
+
+@if (aberto()) {
+
+  <section
+    class="chat-container"
+    aria-label="Assistente virtual"
+  >
+
+    <!-- ==============================================
+         CABEÇALHO DO CHAT
+    =============================================== -->
+
+    <header class="chat-header">
+
+      <div class="chat-avatar">🤖</div>
+
+      <div class="chat-header-info">
+
+        <h3>Assistente Virtual</h3>
+
+        <span>● Atendimento com IA</span>
+
+      </div>
+
+      <!-- Botão para fechar a janela do chat -->
+      <button
+        type="button"
+        class="chat-close"
+        aria-label="Fechar chat"
+        (click)="alternarChat()"
+      >
+        X
+      </button>
+
+    </header>
+
+
+    <!-- ==============================================
+         HISTÓRICO DE MENSAGENS
+
+         A referência #areaMensagens permite que o
+         TypeScript controle a rolagem automática.
+    =============================================== -->
+
+    <div
+      class="chat-mensagens"
+      #areaMensagens
+    >
+
+      <!-- Percorre todas as mensagens do histórico -->
+      @for (item of mensagens(); track $index) {
+
+        <!-- Evita exibir mensagens vazias -->
+        @if (item.texto) {
+
+          <div
+            class="message"
+            [class.usuario]="item.tipo === 'usuario'"
+            [class.ia]="item.tipo === 'ia'"
+          >
+
+            <!-- Conteúdo da mensagem -->
+            <span class="texto-mensagem">
+              {{ item.texto }}
+            </span>
+
+            <!--
+              Exibe o cursor piscando somente na última
+              mensagem da IA durante o streaming.
+            -->
+            @if (
+              $last &&
+              item.tipo === 'ia' &&
+              escrevendo()
+            ) {
+
+              <span
+                class="cursor-streaming"
+                aria-hidden="true"
+              ></span>
+
+            }
+
+          </div>
+
+        }
+
+      }
+
+
+      <!-- ============================================
+           INDICADOR DE PROCESSAMENTO
+
+           Exibido enquanto a IA está processando
+           a solicitação e ainda não enviou texto.
+      ============================================= -->
+
+      @if (carregando() && !escrevendo()) {
+
+        <div class="message ia" role="status">
+
+          <div class="digitando" aria-hidden="true">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+          </div>
+
+          <small>Assistente está pensando...</small>
+
+        </div>
+
+      }
+
+    </div>
+
+
+    <!-- ==============================================
+         RESUMO DA SACOLA
+
+         Exibido somente quando existem produtos.
+         Permanece fora da área de rolagem.
+    =============================================== -->
+
+    @if (sacolaService.totalItens() > 0) {
+
+      <div class="chat-resumo-sacola">
+
+        <div class="chat-total">
+
+          <!-- Quantidade total de produtos -->
+          <span>
+            🛍️ {{ sacolaService.totalItens() }}
+            {{
+              sacolaService.totalItens() === 1
+                ? 'item'
+                : 'itens'
+            }}
+            na sacola
+          </span>
+
+          <!-- Valor total retornado pelo back-end -->
+          <strong>
+            {{
+              sacolaService.formatarMoeda(
+                sacolaService.valorTotal()
+              )
+            }}
+          </strong>
+
+        </div>
+
+        <!--
+          Redireciona o cliente para a página da sacola.
+          Fica desabilitado durante o processamento da IA.
+        -->
+        <button
+          type="button"
+          class="btn-finalizar-chat"
+          [disabled]="carregando()"
+          (click)="irParaSacola()"
+        >
+          🛒 Finalizar compra →
+        </button>
+
+      </div>
+
+    }
+
+
+    <!-- ==============================================
+         CAMPO DE DIGITAÇÃO
+
+         Responsável pelo envio de novas mensagens
+         e pelo cancelamento do streaming.
+    =============================================== -->
+
+    <form
+      class="chat-form"
+      (ngSubmit)="enviarMensagem()"
+    >
+
+      <!-- Campo para digitação da mensagem -->
+      <input
+        type="text"
+        name="mensagem"
+        placeholder="Digite sua mensagem..."
+        aria-label="Mensagem para o assistente"
+        [(ngModel)]="mensagem"
+        [disabled]="carregando()"
+        autocomplete="off"
+        required
+      />
+
+
+      @if (carregando()) {
+
+        <!--
+          Interrompe o recebimento da resposta.
+          Não desfaz operações realizadas pela IA.
+        -->
+        <button
+          type="button"
+          class="chat-send btn-parar"
+          aria-label="Interromper geração"
+          title="Interromper geração"
+          (click)="pararGeracao()"
+        >
+          ■
+        </button>
+
+      } @else {
+
+        <!-- Envia a mensagem para a API -->
+        <button
+          type="submit"
+          class="chat-send"
+          aria-label="Enviar mensagem"
+          title="Enviar mensagem"
+          [disabled]="!mensagem.trim()"
+        >
+          ➤
+        </button>
+
+      }
+
+    </form>
+
+
+    <!-- ==============================================
+         RODAPÉ DO CHAT
+    =============================================== -->
+
+    <footer class="chat-footer">
+
+      Atendimento por inteligência artificial
+
+    </footer>
+
+  </section>
+
+}

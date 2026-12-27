@@ -1,0 +1,26 @@
+<header class="site-header">
+  <div class="container header-container">
+
+    <!-- LOGO DA MARCA -->
+    <a href="#" class="brand" aria-label="Página inicial MeuLanche">
+      <img src="image/logo-meulanche.jpg" alt="Logo MeuLanche" class="brand-logo" />
+    </a>
+
+    <!-- Status da Loja -->
+    <div class="store-status">
+      <span class="status-dot" aria-hidden="true"></span>
+      Aberto agora · Entrega em 25–40 min
+    </div>
+
+    <!-- Botão da Sacola -->
+    <button type="button" class="btn-bag" aria-label="Abrir sacola" routerLink="/sacola">
+      <svg class="icon-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+      </svg>
+      <span class="btn-bag-label">Sacola</span>
+      <span class="btn-bag-total">{{sacolaService.formatarMoeda(sacolaService.valorTotal())}}</span>
+      <span class="btn-bag-count">{{sacolaService.totalItens()}}</span>
+    </button>
+
+  </div>
+</header>

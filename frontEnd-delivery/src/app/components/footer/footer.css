@@ -1,0 +1,163 @@
+:host{
+  /* Fundos, Superfícies e Bordas */
+  --cor-fundo-pagina: #FFF8F0;
+  --cor-superficie: #FFFFFF;
+  --cor-fundo-secundario: #FAF1E6;
+  --cor-borda: #EAE0D5;
+  --cor-foco-halo: #FDE2DA;
+  --cor-hero-inicio: #1F1A17;
+  --cor-hero-meio: #3B241A;
+  --cor-hero-fim: #5A2A18;
+
+  /* Tipografia */
+  --cor-texto-principal: #1F1A17;
+  --cor-texto-secundario: #5C524B;
+  --cor-texto-auxiliar: #8F847C;
+  --cor-texto-claro: #FFFFFF;
+
+  /* Ações e Destaques */
+  --cor-primaria: #E84A27;
+  --cor-primaria-hover: #C93B1C;
+  --cor-primaria-suave: #FFF0EB;
+  --cor-destaque: #F5A623;
+  --cor-destaque-suave: #FEF5E6;
+
+  /* Status Aberto / Sucesso */
+  --cor-sucesso: #1E8E5A;
+  --cor-sucesso-suave: #E7F6EE;
+  --cor-sucesso-borda: #C6EBD7;
+
+  /* Sombras e Raios */
+  --sombra-header: 0 1px 3px rgba(31, 26, 23, 0.06);
+  --sombra-card-hover: 0 10px 24px rgba(31, 26, 23, 0.08);
+  --sombra-flutuante: 0 14px 30px rgba(31, 26, 23, 0.25);
+  --raio-card: 16px;
+  --raio-botao: 12px;
+}
+
+
+/* Garante que não fique borda branca ao redor da página */
+body {
+  margin: 0;
+}
+
+/* ==================== RODAPÉ ==================== */
+.site-footer {
+  width: 100%;
+  background-color: var(--cor-hero-inicio, #1F1A17);
+  color: var(--cor-borda, #EAE0D5);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin-top: 24px;
+}
+
+/* Espaço extra quando a barra flutuante da sacola estiver visível */
+body.tem-sacola .site-footer {
+  padding-bottom: 88px;
+}
+
+.footer-container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 32px 30px; /* 32px de respiro na esquerda e na direita */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  box-sizing: border-box;
+}
+
+.footer-logo {
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--cor-texto-claro, #FFFFFF);
+}
+
+.footer-logo span {
+  color: var(--cor-primaria, #E84A27);
+}
+
+.footer-brand p {
+  font-size: 13px;
+  color: var(--cor-texto-auxiliar, #8F847C);
+  margin-top: 4px;
+}
+
+.footer-dev {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.footer-dev-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cor-texto-auxiliar, #8F847C);
+}
+
+.footer-dev-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--cor-destaque, #F5A623);
+}
+
+.footer-links {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--cor-borda, #EAE0D5);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.footer-links a:hover {
+  background-color: var(--cor-primaria, #E84A27);
+  border-color: var(--cor-primaria, #E84A27);
+  color: var(--cor-texto-claro, #FFFFFF);
+}
+
+.footer-links svg {
+  width: 16px;
+  height: 16px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 14px 32px;
+  font-size: 12px;
+  color: var(--cor-texto-auxiliar, #8F847C);
+  text-align: center;
+}
+
+/* Responsivo para celular */
+@media (max-width: 640px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 20px;
+  }
+
+  .footer-dev {
+    align-items: flex-start;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+  }
+}

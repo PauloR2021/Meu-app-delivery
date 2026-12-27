@@ -1,0 +1,768 @@
+<app-header></app-header>
+
+<main class="sacola-page">
+
+  <div class="sacola-container">
+
+    <!-- Barra de etapas -->
+    <div
+      class="checkout-stepper"
+      aria-label="Etapas do pedido">
+
+      <div
+        class="step"
+        [class.active]="etapaAtual() === 1"
+        [class.completed]="etapaAtual() > 1">
+
+        <span class="step-badge">1</span>
+
+        <span class="step-label">
+          Sacola &amp; Entrega
+        </span>
+
+      </div>
+
+      <div
+        class="step-line"
+        [class.completed]="etapaAtual() > 1">
+      </div>
+
+      <div
+        class="step"
+        [class.active]="etapaAtual() === 2"
+        [class.completed]="etapaAtual() > 2">
+
+        <span class="step-badge">2</span>
+
+        <span class="step-label">Endereço</span>
+
+      </div>
+
+      <div
+        class="step-line"
+        [class.completed]="etapaAtual() > 2">
+      </div>
+
+      <div
+        class="step"
+        [class.active]="etapaAtual() === 3">
+
+        <span class="step-badge">3</span>
+
+        <span class="step-label">Confirmação</span>
+
+      </div>
+
+    </div>
+
+    <!-- Título -->
+    <div class="sacola-topo">
+
+      <a routerLink="/" class="link-voltar">
+        ← Voltar ao cardápio
+      </a>
+
+      <h1>
+        @switch (etapaAtual()) {
+
+          @case (1) {
+            Minha sacola
+          }
+
+          @case (2) {
+            Endereço de entrega
+          }
+
+          @case (3) {
+            Confirmação do pedido
+          }
+        }
+      </h1>
+
+    </div>
+
+    <!-- Pedido finalizado -->
+    @if (pedidoFinalizado(); as pedido) {
+
+      <section class="pedido-sucesso">
+
+        <div class="sucesso-icone">✓</div>
+
+        <h2>Pedido realizado com sucesso!</h2>
+
+        <p>
+          Seu pedido foi registrado e recebido
+          pelo estabelecimento.
+        </p>
+
+        <div class="pedido-numero">
+          Pedido nº {{ pedido.id }}
+        </div>
+
+        <div class="pedido-status">
+          {{ pedido.status }}
+        </div>
+
+        <div class="pedido-detalhes">
+
+          <div class="resumo-linha">
+            <span>Modalidade</span>
+
+            <strong>
+              {{ pedido.tipoEntrega === 'ENTREGA'
+                ? 'Delivery'
+                : 'Retirada na loja' }}
+            </strong>
+          </div>
+
+          @if (pedido.tipoEntrega === 'ENTREGA') {
+
+            <div class="endereco-confirmado">
+
+              <strong>Endereço de entrega</strong>
+
+              <p>{{ enderecoEntrega }}</p>
+
+            </div>
+
+          }
+
+          <div class="resumo-linha">
+
+            <span>Subtotal</span>
+
+            <strong>
+              {{ sacolaService.formatarMoeda(
+                  pedido.subtotal
+              ) }}
+            </strong>
+
+          </div>
+
+          <div class="resumo-linha">
+
+            <span>Taxa de entrega</span>
+
+            <strong>
+              {{ sacolaService.formatarMoeda(
+                  pedido.taxaEntrega
+              ) }}
+            </strong>
+
+          </div>
+
+          <div class="resumo-total">
+
+            <span>Total do pedido</span>
+
+            <strong>
+              {{ sacolaService.formatarMoeda(
+                  pedido.valorTotal
+              ) }}
+            </strong>
+
+          </div>
+
+        </div>
+
+        <a
+          routerLink="/"
+          class="btn-voltar-cardapio">
+
+          Voltar ao cardápio
+
+        </a>
+
+      </section>
+
+    } @else if (sacolaService.totalItens() > 0) {
+
+      <div class="sacola-grid">
+
+        <!-- Coluna esquerda -->
+        <div class="coluna-esquerda">
+
+          <!-- ETAPA 1: SACOLA E ENTREGA -->
+          @if (etapaAtual() === 1) {
+
+            <section
+              class="entrega-card"
+              aria-label="Modalidade de entrega">
+
+              <div class="entrega-header">
+
+                <h2>
+                  Como você deseja receber seu pedido?
+                </h2>
+
+                <p>
+                  Selecione entrega no seu endereço
+                  ou retirada gratuita na loja.
+                </p>
+
+              </div>
+
+              <div class="opcoes-entrega">
+
+                <!-- Delivery -->
+                <button
+                  type="button"
+                  class="opcao-btn"
+                  [class.ativa-delivery]="
+                    sacolaService.tipoEntrega() === 'ENTREGA'
+                  "
+                  [attr.aria-pressed]="
+                    sacolaService.tipoEntrega() === 'ENTREGA'
+                  "
+                  [disabled]="sacolaService.alterandoEntrega()"
+                  (click)="alterarTipoEntrega('ENTREGA')">
+
+                  <div class="opcao-icone">🛵</div>
+
+                  <div class="opcao-info">
+
+                    <div class="opcao-titulo-linha">
+
+                      <strong>Envio (Delivery)</strong>
+
+                      <span class="tag-tempo">
+                        Entrega
+                      </span>
+
+                    </div>
+
+                    <p>
+                      Levamos quentinho até você.
+                      Taxa: R$ 6,00.
+                    </p>
+
+                  </div>
+
+                </button>
+
+                <!-- Retirada -->
+                <button
+                  type="button"
+                  class="opcao-btn"
+                  [class.ativa-retirada]="
+                    sacolaService.tipoEntrega() === 'RETIRADA'
+                  "
+                  [attr.aria-pressed]="
+                    sacolaService.tipoEntrega() === 'RETIRADA'
+                  "
+                  [disabled]="sacolaService.alterandoEntrega()"
+                  (click)="alterarTipoEntrega('RETIRADA')">
+
+                  <div class="opcao-icone">🏪</div>
+
+                  <div class="opcao-info">
+
+                    <div class="opcao-titulo-linha">
+
+                      <strong>Retirar na Loja</strong>
+
+                      <span class="tag-gratis">
+                        Grátis
+                      </span>
+
+                    </div>
+
+                    <p>
+                      Retire seu pedido no estabelecimento.
+                    </p>
+
+                  </div>
+
+                </button>
+
+              </div>
+
+              @if (sacolaService.alterandoEntrega()) {
+
+                <p class="aviso-atualizacao">
+                  Atualizando valores do pedido...
+                </p>
+
+              }
+
+              @if (
+                sacolaService.tipoEntrega() === 'RETIRADA'
+              ) {
+
+                <div class="aviso-retirada">
+
+                  <span aria-hidden="true">📍</span>
+
+                  <div>
+
+                    <strong>
+                      Retirada no estabelecimento
+                    </strong>
+
+                    <p>
+                      Retire seu pedido no balcão,
+                      sem taxa de entrega.
+                    </p>
+
+                  </div>
+
+                </div>
+
+              }
+
+            </section>
+
+            <!-- Lista de produtos -->
+            <section
+              class="sacola-lista-card"
+              aria-label="Itens da sacola">
+
+              <div class="lista-header">
+
+                <h2>Itens da sua sacola</h2>
+
+                <a
+                  routerLink="/"
+                  class="link-adicionar-mais">
+
+                  + Adicionar mais itens
+
+                </a>
+
+              </div>
+
+              <div class="itens-lista">
+
+                @for (
+                  item of sacolaService.itens();
+                  track item.id
+                ) {
+
+                  <div class="item-sacola">
+
+                    <img
+                      class="imagem-lanche"
+                      [src]="
+                        item.imagemUrl || 'lanche-padrao.png'
+                      "
+                      [alt]="item.nome"
+                    />
+
+                    <div class="informacoes-lanche">
+
+                      <h3>{{ item.nome }}</h3>
+
+                      <p class="preco-unitario">
+
+                        {{ sacolaService.formatarMoeda(
+                            item.preco
+                        ) }} cada
+
+                      </p>
+
+                      <div class="quantidade">
+
+                        <button
+                          type="button"
+                          class="qty-btn qty-minus"
+                          [disabled]="
+                            sacolaService.alterandoEntrega()
+                          "
+                          (click)="diminuirLanche(item.id)"
+                          aria-label="Diminuir quantidade">
+
+                          −
+
+                        </button>
+
+                        <span class="qty-number">
+
+                          {{ item.quantidade }}
+
+                        </span>
+
+                        <button
+                          type="button"
+                          class="qty-btn qty-plus"
+                          [disabled]="
+                            sacolaService.alterandoEntrega()
+                          "
+                          (click)="adicionarLanche(item.nome)"
+                          aria-label="Aumentar quantidade">
+
+                          +
+
+                        </button>
+
+                      </div>
+
+                    </div>
+
+                    <div class="subtotal">
+
+                      <span>Subtotal</span>
+
+                      <strong>
+
+                        {{ sacolaService.formatarMoeda(
+                            item.subtotal
+                        ) }}
+
+                      </strong>
+
+                    </div>
+
+                  </div>
+
+                }
+
+              </div>
+
+            </section>
+
+          }
+
+          <!-- ETAPA 2: ENDEREÇO -->
+          @if (etapaAtual() === 2) {
+
+            <section class="endereco-card">
+
+              <h2>📍 Endereço de entrega</h2>
+
+              <p>
+                Informe onde deseja receber seu pedido.
+              </p>
+
+              <div class="campo-formulario">
+
+                <label for="enderecoEntrega">
+
+                  Endereço completo
+
+                </label>
+
+                <textarea
+                  id="enderecoEntrega"
+                  name="enderecoEntrega"
+                  [(ngModel)]="enderecoEntrega"
+                  placeholder="Rua, número, bairro, cidade e complemento"
+                  rows="5"
+                  required>
+                </textarea>
+
+              </div>
+
+              <button
+                type="button"
+                class="btn-etapa-anterior"
+                (click)="voltarEtapa()">
+
+                ← Voltar para a sacola
+
+              </button>
+
+            </section>
+
+          }
+
+          <!-- ETAPA 3: REVISÃO DO PEDIDO -->
+          @if (etapaAtual() === 3) {
+
+            <section class="pagamento-card">
+
+              <h2>Revisar pedido</h2>
+
+              <p>
+                Confira os produtos e os valores
+                antes de confirmar.
+              </p>
+
+              <div class="revisao-modalidade">
+
+                <strong>Modalidade de recebimento</strong>
+
+                <p>
+                  {{ sacolaService.tipoEntrega() === 'ENTREGA'
+                    ? '🛵 Delivery'
+                    : '🏪 Retirada na loja' }}
+                </p>
+
+              </div>
+
+              @if (
+                sacolaService.tipoEntrega() === 'ENTREGA'
+              ) {
+
+                <div class="endereco-confirmado">
+
+                  <strong>Endereço de entrega</strong>
+
+                  <p>{{ enderecoEntrega }}</p>
+
+                </div>
+
+              }
+
+              <div class="revisao-itens">
+
+                <h3>Produtos do pedido</h3>
+
+                @for (
+                  item of sacolaService.itens();
+                  track item.id
+                ) {
+
+                  <div class="revisao-item">
+
+                    <img
+                      [src]="
+                        item.imagemUrl || 'lanche-padrao.png'
+                      "
+                      [alt]="item.nome"
+                    />
+
+                    <div class="revisao-info">
+
+                      <strong>{{ item.nome }}</strong>
+
+                      <p>
+                        Quantidade: {{ item.quantidade }}
+                      </p>
+
+                    </div>
+
+                    <strong>
+
+                      {{ sacolaService.formatarMoeda(
+                          item.subtotal
+                      ) }}
+
+                    </strong>
+
+                  </div>
+
+                }
+
+              </div>
+
+              <button
+                type="button"
+                class="btn-etapa-anterior"
+                [disabled]="finalizando()"
+                (click)="voltarEtapa()">
+
+                ← Voltar à etapa anterior
+
+              </button>
+
+            </section>
+
+          }
+
+        </div>
+
+        <!-- Coluna direita: resumo do pedido -->
+        <aside
+          class="resumo-sacola"
+          aria-label="Resumo do pedido">
+
+          <h2>Resumo do pedido</h2>
+
+          <div class="resumo-linhas">
+
+            <div class="resumo-linha">
+
+              <span>Subtotal dos lanches</span>
+
+              <strong>
+
+                {{ sacolaService.formatarMoeda(
+                    sacolaService.subtotal()
+                ) }}
+
+              </strong>
+
+            </div>
+
+            <div class="resumo-linha">
+
+              <span>Modalidade</span>
+
+              <strong>
+
+                {{ sacolaService.tipoEntrega() === 'ENTREGA'
+                  ? 'Envio (Delivery)'
+                  : 'Retirar na Loja' }}
+
+              </strong>
+
+            </div>
+
+            <div class="resumo-linha">
+
+              <span>Taxa de entrega</span>
+
+              @if (
+                sacolaService.tipoEntrega() === 'ENTREGA'
+              ) {
+
+                <strong>
+
+                  {{ sacolaService.formatarMoeda(
+                      sacolaService.taxaEntrega()
+                  ) }}
+
+                </strong>
+
+              } @else {
+
+                <strong class="texto-gratis">
+                  Grátis
+                </strong>
+
+              }
+
+            </div>
+
+          </div>
+
+          <div class="resumo-total">
+
+            <span>Total</span>
+
+            <strong>
+
+              {{ sacolaService.formatarMoeda(
+                  sacolaService.valorTotal()
+              ) }}
+
+            </strong>
+
+          </div>
+
+          <!-- Mensagens de erro -->
+          @if (mensagemErro()) {
+
+            <div class="mensagem-erro" role="alert">
+
+              {{ mensagemErro() }}
+
+            </div>
+
+          }
+
+          <!-- Botão das etapas -->
+          @if (etapaAtual() < 3) {
+
+            <button
+              type="button"
+              class="btn-finalizar"
+              [disabled]="
+                sacolaService.alterandoEntrega()
+              "
+              (click)="avancarEtapa()">
+
+              @if (etapaAtual() === 1) {
+
+                @if (
+                  sacolaService.tipoEntrega() === 'ENTREGA'
+                ) {
+
+                  Informar endereço de envio →
+
+                } @else {
+
+                  Revisar pedido →
+
+                }
+
+              } @else {
+
+                Continuar para confirmação →
+
+              }
+
+            </button>
+
+          } @else {
+
+            <button
+              type="button"
+              class="btn-finalizar"
+              [disabled]="
+                finalizando() ||
+                sacolaService.alterandoEntrega()
+              "
+              (click)="finalizarPedido()">
+
+              @if (finalizando()) {
+
+                Registrando pedido...
+
+              } @else {
+
+                Confirmar pedido
+
+              }
+
+            </button>
+
+          }
+
+          <p class="resumo-aviso">
+
+            @if (etapaAtual() < 3) {
+
+              Você poderá revisar tudo antes
+              de confirmar o pedido.
+
+            } @else {
+
+              Ao confirmar, seu pedido será enviado
+              ao estabelecimento.
+
+            }
+
+          </p>
+
+        </aside>
+
+      </div>
+
+    } @else {
+
+      <!-- Sacola vazia -->
+      <section class="sacola-vazia">
+
+        <div
+          class="sacola-vazia-icone"
+          aria-hidden="true">
+
+          🍔
+
+        </div>
+
+        <h2>Sua sacola está vazia</h2>
+
+        <p>
+          Adicione seus lanches favoritos
+          do cardápio para continuar.
+        </p>
+
+        <a
+          routerLink="/"
+          class="btn-voltar-cardapio">
+
+          Escolher lanches
+
+        </a>
+
+      </section>
+
+    }
+
+  </div>
+
+</main>
+
+<app-footer></app-footer>

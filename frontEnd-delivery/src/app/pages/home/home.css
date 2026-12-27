@@ -1,0 +1,38 @@
+/* :host estiliza o próprio componente <app-home> */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--cor-fundo-pagina, #FFF8F0);
+  color: var(--cor-texto-principal, #1F1A17);
+}
+
+/* Garante que o cabeçalho fique fixo no topo ao rolar a página */
+app-header {
+  display: block;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+/* flex: 1 faz o meio crescer e empurra o footer para o final da tela */
+main,
+.home-main {
+  flex: 1;
+  display: block;
+  width: 100%;
+}
+
+app-main {
+  display: block;
+  width: 100%;
+}
+
+footer,
+.home-footer,
+app-footer {
+  display: block;
+  width: 100%;
+}
