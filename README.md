@@ -1,5 +1,5 @@
 
-# 🍔 AI Delivery
+# 🍔 Meu Lanche Delivery
 
 Delivery inteligente com Java, Angular e Inteligência Artificial.
 
@@ -17,7 +17,7 @@ Delivery inteligente com Java, Angular e Inteligência Artificial.
 
 ## 📖 Sobre o projeto
 
-O **AI Delivery** é uma aplicação full stack de delivery de lanches que integra um cardápio digital, gerenciamento de sacola, registro de pedidos e um assistente virtual baseado em inteligência artificial generativa.
+O **Meu Lanche Delivery** é uma aplicação full stack de delivery de lanches que integra um cardápio digital, gerenciamento de sacola, registro de pedidos e um assistente virtual baseado em inteligência artificial generativa.
 
 O projeto explora a integração de modelos de linguagem locais com aplicações Java, permitindo que o cliente interaja com o sistema por linguagem natural. Por meio do **Tool Calling**, o agente consulta dados reais do cardápio e executa operações de negócio, enquanto o back-end permanece responsável pelas validações e pelos cálculos financeiros.
 
