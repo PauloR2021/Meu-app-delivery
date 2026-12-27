@@ -1,0 +1,8 @@
+CREATE TABLE lanche_tb (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nome VARCHAR(50) NOT NULL,
+    descricao TEXT NOT NULL,
+    preco NUMERIC(10,2) NOT NULL CHECK (preco >= 0),
+    imagem_url VARCHAR(500),
+    disponivel BOOLEAN NOT NULL DEFAULT TRUE
+);

@@ -1,4 +1,9 @@
-HELP.md
+# Angular
+node_modules/
+dist/
+.angular/
+coverage/
+
 .gradle
 build/
 !gradle/wrapper/gradle-wrapper.jar
